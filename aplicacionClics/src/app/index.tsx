@@ -1,12 +1,35 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+interface RegistroLike {
+  id: string;
+  numero: number;
+  hora: string;
+}
+
+function obtenerHoraActual(): string {
+  const ahora = new Date();
+  const horas = String(ahora.getHours()).padStart(2, '0');
+  const minutos = String(ahora.getMinutes()).padStart(2, '0');
+  const segundos = String(ahora.getSeconds()).padStart(2, '0');
+  return `${horas}:${minutos}:${segundos}`;
+}
 
 export default function ContadorLikesScreen() {
   const [contador, setContador] = useState<number>(0);
+  const [registros, setRegistros] = useState<RegistroLike[]>([]);
 
   const incrementarContador = () => {
-    setContador((prev) => prev + 1);
+    const nuevoValor = contador + 1;
+    const nuevoRegistro: RegistroLike = {
+      id: `${nuevoValor}-${Date.now()}`,
+      numero: nuevoValor,
+      hora: obtenerHoraActual(),
+    };
+
+    setContador(nuevoValor);
+    setRegistros((prev) => [nuevoRegistro, ...prev]);
   };
 
   return (
@@ -29,6 +52,29 @@ export default function ContadorLikesScreen() {
         >
           <Text style={estilos.btnPrimarioTexto}>+ Dar Like</Text>
         </TouchableOpacity>
+
+        <View style={estilos.contenedorTabla}>
+          <View style={estilos.encabezadoTabla}>
+            <Text style={[estilos.th, estilos.colNumero]}>N° Like</Text>
+            <Text style={[estilos.th, estilos.colHora]}>Hora</Text>
+          </View>
+
+          <ScrollView style={estilos.cuerpoTabla}>
+            {registros.length === 0 ? (
+              <Text style={estilos.mensajeVacio}>Aún no hay clics registrados.</Text>
+            ) : (
+              registros.map((item, index) => (
+                <View
+                  key={item.id}
+                  style={[estilos.filaTabla, index % 2 === 1 && estilos.filaAlterna]}
+                >
+                  <Text style={[estilos.td, estilos.colNumero]}>{item.numero}</Text>
+                  <Text style={[estilos.td, estilos.colHora]}>{item.hora}</Text>
+                </View>
+              ))
+            )}
+          </ScrollView>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -91,10 +137,61 @@ const estilos = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',
+    marginBottom: 20,
   },
   btnPrimarioTexto: {
     color: '#ffffff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  contenedorTabla: {
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    borderRadius: 10,
+    overflow: 'hidden',
+  },
+  encabezadoTabla: {
+    flexDirection: 'row',
+    backgroundColor: '#f8fafc',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e2e8f0',
+  },
+  cuerpoTabla: {
+    maxHeight: 200,
+  },
+  filaTabla: {
+    flexDirection: 'row',
+    backgroundColor: '#ffffff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9',
+  },
+  filaAlterna: {
+    backgroundColor: '#f8fafc',
+  },
+  th: {
+    paddingVertical: 10,
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#475569',
+    textAlign: 'center',
+  },
+  td: {
+    paddingVertical: 10,
+    fontSize: 14,
+    color: '#334155',
+    textAlign: 'center',
+  },
+  colNumero: {
+    flex: 1,
+  },
+  colHora: {
+    flex: 1.4,
+  },
+  mensajeVacio: {
+    padding: 14,
+    textAlign: 'center',
+    color: '#94a3b8',
+    fontStyle: 'italic',
+    fontSize: 13,
   },
 });
