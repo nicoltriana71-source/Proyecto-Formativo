@@ -1,6 +1,7 @@
 // Selección de elementos del DOM
 const textoContador = document.getElementById("contador");
 const botonLike = document.getElementById("btn-like");
+const botonReiniciar = document.getElementById("btn-reiniciar");
 const tablaRegistros = document.getElementById("tabla-registros");
 
 let likes = 0;
@@ -40,9 +41,33 @@ function agregarRegistroTabla(numeroLike, hora) {
   tablaRegistros.insertBefore(fila, tablaRegistros.firstChild);
 }
 
+/**
+ * Restaura la fila de estado vacío en la tabla de registros.
+ */
+function mostrarEstadoVacio() {
+  tablaRegistros.innerHTML = "";
+  const fila = document.createElement("tr");
+  fila.id = "fila-vacia";
+
+  const celda = document.createElement("td");
+  celda.colSpan = 2;
+  celda.className = "mensaje-vacio";
+  celda.textContent = "Aún no hay clics registrados.";
+
+  fila.appendChild(celda);
+  tablaRegistros.appendChild(fila);
+}
+
 // Escuchador de eventos para incrementar el contador y registrar la hora
 botonLike.addEventListener("click", () => {
   likes += 1;
   textoContador.textContent = likes;
   agregarRegistroTabla(likes, obtenerHoraActual());
+});
+
+// Reto 1: Reiniciar el contador a cero y limpiar la tabla
+botonReiniciar.addEventListener("click", () => {
+  likes = 0;
+  textoContador.textContent = likes;
+  mostrarEstadoVacio();
 });
