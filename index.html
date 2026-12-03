@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de Likes - Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="tarjeta">
+    <header class="encabezado">
+      <h1>Contador de Likes</h1>
+      <p>Presiona el botón para sumar un like y registrar la hora exacta.</p>
+    </header>
+
+    <section class="panel-contador" aria-live="polite">
+      <span class="etiqueta-contador">Total de likes</span>
+      <div id="contador" class="numero-contador">0</div>
+    </section>
+
+    <section class="acciones">
+      <button id="btn-like" class="btn btn-primario" type="button">+ Dar Like</button>
+      <button id="btn-reiniciar" class="btn btn-secundario" type="button">Reiniciar</button>
+    </section>
+
+    <section class="contenedor-tabla">
+      <table>
+        <thead>
+          <tr>
+            <th>N° Like</th>
+            <th>Hora</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-registros">
+          <tr id="fila-vacia">
+            <td colspan="2" class="mensaje-vacio">Aún no hay clics registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
