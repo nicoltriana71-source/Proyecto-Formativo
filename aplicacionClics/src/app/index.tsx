@@ -32,6 +32,11 @@ export default function ContadorLikesScreen() {
     setRegistros((prev) => [nuevoRegistro, ...prev]);
   };
 
+  const reiniciarContador = () => {
+    setContador(0);
+    setRegistros([]);
+  };
+
   return (
     <SafeAreaView style={estilos.pantalla}>
       <View style={estilos.tarjeta}>
@@ -45,13 +50,23 @@ export default function ContadorLikesScreen() {
           <Text style={estilos.numeroContador}>{contador}</Text>
         </View>
 
-        <TouchableOpacity
-          style={estilos.btnPrimario}
-          onPress={incrementarContador}
-          activeOpacity={0.8}
-        >
-          <Text style={estilos.btnPrimarioTexto}>+ Dar Like</Text>
-        </TouchableOpacity>
+        <View style={estilos.acciones}>
+          <TouchableOpacity
+            style={[estilos.btn, estilos.btnPrimario]}
+            onPress={incrementarContador}
+            activeOpacity={0.8}
+          >
+            <Text style={estilos.btnPrimarioTexto}>+ Dar Like</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[estilos.btn, estilos.btnSecundario]}
+            onPress={reiniciarContador}
+            activeOpacity={0.8}
+          >
+            <Text style={estilos.btnSecundarioTexto}>Reiniciar</Text>
+          </TouchableOpacity>
+        </View>
 
         <View style={estilos.contenedorTabla}>
           <View style={estilos.encabezadoTabla}>
@@ -132,15 +147,32 @@ const estilos = StyleSheet.create({
     fontWeight: '800',
     color: '#4f46e5',
   },
-  btnPrimario: {
-    backgroundColor: '#4f46e5',
+  acciones: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 20,
+  },
+  btn: {
+    flex: 1,
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',
-    marginBottom: 20,
+  },
+  btnPrimario: {
+    backgroundColor: '#4f46e5',
   },
   btnPrimarioTexto: {
     color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  btnSecundario: {
+    backgroundColor: '#f1f5f9',
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+  },
+  btnSecundarioTexto: {
+    color: '#334155',
     fontSize: 16,
     fontWeight: '600',
   },
